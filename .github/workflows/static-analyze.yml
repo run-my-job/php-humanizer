@@ -1,18 +1,11 @@
 name: "Static Analyze"
 
-on:
-  pull_request:
-  push:
-    branches:
-      - "5.x"
-  schedule:
-    - cron:  '0 8 * * *'
-
+on: push
 jobs:
   compatibility:
     name: "Static Analyze"
 
-    runs-on: ${{ matrix.operating-system }}
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       matrix:
@@ -45,7 +38,8 @@ jobs:
         with:
           path: |
             ${{ steps.composer-cache.outputs.dir }}
-          key: "php-${{ matrix.php-version }}-${{ matrix.dependencies }}-composer-${{ hashFiles('**/composer.lock') }}"
+          key: "php-${{ matrix.php-version }}-${{ matrix.dependencies }}-composer-${{
+            hashFiles('**/composer.lock') }}"
           restore-keys: |
             php-${{ matrix.php-version }}-${{ matrix.dependencies }}-composer-
 
