@@ -1,4 +1,4 @@
-## [Unreleased] - 2025-05-30
+## [Unreleased] - 2025-07-10
 
 ### Added
 - [#138](https://github.com/coduo/php-humanizer/pull/138) - **Add Swedish translations** - [@adevade](https://github.com/adevade)
